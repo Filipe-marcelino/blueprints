@@ -3,8 +3,6 @@ from flask_login import login_required, current_user, login_user, LoginManager, 
 from models import User, Livro, session, Base, engine
 from werkzeug.security import generate_password_hash, check_password_hash
 
-
-
 usuarios_bp = Blueprint('users',__name__,template_folder='templates')
 
 @usuarios_bp.route('/register', methods=['GET', 'POST'])
@@ -47,7 +45,7 @@ def login():
             if user and check_password_hash(user.password, password):
                 login_user(user)
                 flash('Login realizado com sucesso!', 'success')
-                return redirect(url_for('listar_livros'))
+                return redirect(url_for('livros.listar_livros'))
             else:
                 flash('Usuário ou senha incorretos.', 'danger')
                 return redirect(url_for('users.login'))
